@@ -1,0 +1,84 @@
+import java.util.Scanner;
+import java.util.Locale;
+
+/**
+ * Sistema Escolar Simples em Java
+ * Este programa solicita 8 notas anuais (de 0.0 a 10.0),
+ * calcula a média final do aluno e determina se ele foi Aprovado (média >= 7.0)
+ * ou Reprovado (média < 7.0).
+ */
+public class SistemaEscolar {
+
+    // Define o número de notas a serem inseridas
+    private static final int NUMERO_DE_NOTAS = 8;
+    // Define a média mínima para aprovação
+    private static final double MEDIA_APROVATIVA = 7.0;
+
+    public static void main(String[] args) {
+        // Usa Locale.US para garantir que o input de double use ponto (.) como separador decimal.
+        Scanner scanner = new Scanner(System.in).useLocale(Locale.US);
+        double somaDasNotas = 0.0;
+        
+        System.out.println("--- Sistema de Cálculo de Média Escolar ---");
+        System.out.printf("A média mínima para aprovação é: %.1f\n", MEDIA_APROVATIVA);
+        System.out.println("Por favor, insira as " + NUMERO_DE_NOTAS + " notas anuais do aluno (entre 0.0 e 10.0).");
+        System.out.println("Use ponto (.) como separador decimal (ex: 7.5).");
+
+        // Loop para coletar as 8 notas
+        for (int i = 1; i <= NUMERO_DE_NOTAS; i++) {
+            double nota = -1.0; // Inicializa com um valor inválido
+            boolean notaValida = false;
+
+            // Loop de validação de input
+            while (!notaValida) {
+                System.out.print("Insira a " + i + "ª nota: ");
+                
+                // Verifica se o input é um número double
+                if (scanner.hasNextDouble()) {
+                    nota = scanner.nextDouble();
+                    
+                    // Verifica se a nota está no intervalo permitido (0.0 a 10.0)
+                    if (nota >= 0.0 && nota <= 10.0) {
+                        somaDasNotas += nota;
+                        notaValida = true; // Sai do loop de validação
+                    } else {
+                        System.out.println("\n[ERRO] A nota deve estar entre 0.0 e 10.0. Tente novamente.\n");
+                    }
+                } else {
+                    // Trata o caso onde o input não é um double (ex: texto)
+                    System.out.println("\n[ERRO] Input inválido. Por favor, insira um valor numérico.\n");
+                    scanner.next(); // Descarta o input inválido
+                }
+            }
+        }
+
+        // Fecha o scanner após a utilização
+        scanner.close();
+
+        // 1. Calcula a média final
+        double mediaFinal = somaDasNotas / NUMERO_DE_NOTAS;
+
+        // 2. Determina a situação do aluno
+        String situacao;
+        String mensagem;
+
+        if (mediaFinal >= MEDIA_APROVATIVA) {
+            situacao = "APROVADO";
+            mensagem = "Parabéns! O aluno atingiu a média necessária.";
+        } else {
+            situacao = "REPROVADO";
+            mensagem = "Infelizmente, o aluno não atingiu a média mínima.";
+        }
+
+        // 3. Apresenta os resultados de forma clara
+        System.out.println("\n--- RESULTADO FINAL DO ALUNO ---");
+        System.out.printf("Total de Notas Coletadas: %d\n", NUMERO_DE_NOTAS);
+        System.out.printf("Soma Total das Notas: %.2f\n", somaDasNotas);
+        System.out.printf("Média Final: %.2f\n", mediaFinal);
+        System.out.printf("Média para Aprovação: %.1f\n", MEDIA_APROVATIVA);
+        System.out.println("---------------------------------");
+        System.out.printf("SITUAÇÃO: %s\n", situacao);
+        System.out.println(mensagem);
+        System.out.println("---------------------------------");
+    }
+}
